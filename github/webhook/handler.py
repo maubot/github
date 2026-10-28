@@ -170,6 +170,7 @@ class WebhookHandler:
             **attr.asdict(evt, recurse=False),
             **expand_enum(ACTION_CLASSES.get(evt_type)),
             **OTHER_ENUMS,
+            "target_room_id": room_id,
             "util": TemplateUtil,
             "abort": abort,
             "aggregation": aggregation,
