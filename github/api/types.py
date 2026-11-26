@@ -421,6 +421,7 @@ class IssueAction(SerializableEnum):
     TRANSFERRED = "transferred"
     MILESTONED = "milestoned"
     DEMILESTONED = "demilestoned"
+    STATUS_CHANGED = "status_changed"
 
     X_LABEL_AGGREGATE = "xyz.maubot.issue_label_aggregation"
     X_MILESTONE_CHANGED = "xyz.maubot.issue_milestone_changed"
