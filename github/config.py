@@ -13,12 +13,9 @@
 #
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
-import random
-import string
+import secrets
 
 from mautrix.util.config import BaseProxyConfig, ConfigUpdateHelper
-
-secret_charset = string.ascii_letters + string.digits
 
 
 class Config(BaseProxyConfig):
@@ -26,7 +23,7 @@ class Config(BaseProxyConfig):
         helper.copy("client_id")
         helper.copy("client_secret")
         helper.base["webhook_key"] = (
-            "".join(random.choices(secret_charset, k=64))
+            secrets.token_hex(64)
             if helper.source.get("webhook_key", "generate") == "generate"
             else helper.source["webhook_key"]
         )

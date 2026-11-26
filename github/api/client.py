@@ -15,8 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 from typing import Any, Awaitable, Dict, List, Optional, Union
 import json
-import random
-import string
+import secrets
 
 from aiohttp import ClientSession
 from yarl import URL
@@ -67,7 +66,7 @@ class GitHubClient:
         self._login_state = ""
 
     def get_login_url(self, redirect_uri: Union[str, URL], scope: str = "user repo") -> URL:
-        self._login_state = "".join(random.choices(string.ascii_lowercase + string.digits, k=64))
+        self._login_state = secrets.token_urlsafe(32)
         return self.login_url.with_query(
             {
                 "client_id": self.client_id,
